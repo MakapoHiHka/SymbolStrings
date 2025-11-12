@@ -8,9 +8,10 @@ import java.util.regex.Pattern;
 public class Main {
 
     public static void main(String[] args) {
+        BufferedReader bufferedReader = null;
         try {
             //открытие файла
-            BufferedReader bufferedReader = new BufferedReader(new FileReader("C:\\Users\\azhun\\Downloads\\24_demo.txt"));
+            bufferedReader = new BufferedReader(new FileReader("C:\\Users\\azhun\\Downloads\\24_demo.txt"));
             //чтение строки(весь докумень является одной строкой)
             String s = bufferedReader.readLine();
             System.out.println(findMaxLengthXFromPython(s));
@@ -19,6 +20,15 @@ public class Main {
             System.out.println("Файл не найден");
         } catch (IOException e) {
             System.out.println("Ошибка чтения файла");
+        }
+        finally {
+            if(bufferedReader!=null){
+                try {
+                    bufferedReader.close();
+                } catch (IOException e) {
+                    System.out.println("Ошибка при закрытии файла");
+                }
+            }
         }
     }
     //перевод кода с Python на Java
